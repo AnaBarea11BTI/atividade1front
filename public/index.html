@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Atividade 1</title>
+</head>
+<body>
+    <h1>Mensagem</h1>
+    <button id="btn">Clique</button>
+    <p id="msg"></p>
+
+    <script>
+        document.getElementById('btn').addEventListener('click', async () => {
+            try {
+                const response = await fetch('http://localhost:3000/');
+                const data = await response.json();
+                
+                document.getElementById('msg').innerText = data.mensagem;
+            } catch (error) {
+                console.error("Erro:", error);
+                alert("O servidor Node está ligado? Verifique o terminal.");
+            }
+        });
+    </script>
+</body>
+</html>
